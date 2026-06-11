@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Card Fraud Detection</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:450px;
+            margin:50px auto;
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#2c3e50;
+        }
+
+        .icon{
+            text-align:center;
+            font-size:50px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            width:48%;
+            padding:12px;
+            border:none;
+            border-radius:5px;
+            color:white;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .check{
+            background:green;
+        }
+
+        .reset{
+            background:red;
+        }
+
+        .result{
+            margin-top:20px;
+            text-align:center;
+            padding:15px;
+            border-radius:10px;
+            background:#eef7ff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">💳</div>
+
+    <h1>Credit Card Fraud Detection</h1>
+
+    <input type="number" id="amount" placeholder="Transaction Amount">
+
+    <input type="number" id="transactions" placeholder="Transactions Today">
+
+    <input type="number" id="distance" placeholder="Distance From Home (KM)">
+
+    <input type="number" id="hour" placeholder="Transaction Hour (0-23)">
+
+    <div style="display:flex;justify-content:space-between;">
+        <button class="check" onclick="detectFraud()">Check</button>
+        <button class="reset" onclick="resetForm()">Reset</button>
+    </div>
+
+    <div class="result">
+        <h2 id="result">Result Appears Here</h2>
+    </div>
+
+</div>
+
+<script>
+
+function detectFraud(){
+
+    let amount =
+    Number(document.getElementById("amount").value);
+
+    let transactions =
+    Number(document.getElementById("transactions").value);
+
+    let distance =
+    Number(document.getElementById("distance").value);
+
+    let hour =
+    Number(document.getElementById("hour").value);
+
+    if(
+        amount > 50000 ||
+        transactions > 10 ||
+        distance > 100 ||
+        hour < 5 ||
+        hour > 22
+    )
+    {
+        document.getElementById("result").innerHTML =
+        "⚠ Fraudulent Transaction Detected";
+    }
+    else
+    {
+        document.getElementById("result").innerHTML =
+        "✅ Genuine Transaction";
+    }
+}
+
+function resetForm(){
+
+    document.getElementById("amount").value="";
+    document.getElementById("transactions").value="";
+    document.getElementById("distance").value="";
+    document.getElementById("hour").value="";
+
+    document.getElementById("result").innerHTML =
+    "Result Appears Here";
+}
+
+</script>
+
+</body>
+</html>
